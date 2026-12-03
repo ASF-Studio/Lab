@@ -3,724 +3,535 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المتحف الحضاري | المعارض الرقمية</title>
-<meta name="description" content="رحلة رقمية لاستكشاف تاريخ الطيران والفضاء والحضارات والتقنية.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتحف الحضاري | الموسوعة الرقمية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #10243d;
-  --navy2: #1b3858;
-  --gold: #b99a62;
-  --background: #f4f5f6;
-  --white: #fff;
-  --text: #26384a;
-  --muted: #738092;
-  --border: #e1e5e9;
+  --navy:#10243d;
+  --navy2:#1b3858;
+  --gold:#b99a62;
+  --bg:#f4f5f6;
+  --white:#fff;
+  --text:#26384a;
+  --muted:#748091;
+  --border:#e3e6e9;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* الواجهة */
+.hero{
+  min-height:520px;color:white;display:flex;align-items:center;
+  position:relative;background:var(--navy);overflow:hidden
 }
-
-html {
-  scroll-behavior: smooth;
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(9,25,43,.96),rgba(9,25,43,.55)),
+  url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1900&q=85") center/cover
 }
+.hero-content{position:relative;max-width:760px;padding:80px 0}
+.eyebrow{color:#d9bd8b;font-size:12px;font-weight:800;letter-spacing:1px}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.45;margin:18px 0;font-weight:900}
+.hero h1 span{color:#d9bd8b}
+.hero p{color:#d5dce5;font-size:14px;max-width:650px}
+.hero-btn{display:inline-block;margin-top:28px;padding:12px 28px;background:var(--gold);color:var(--navy);text-decoration:none;font-size:13px;font-weight:900}
 
-body {
-  font-family: 'Cairo', sans-serif;
-  background: var(--background);
-  color: var(--text);
-  line-height: 1.8;
+/* الشريط التعريفي */
+.intro{background:white;border-bottom:1px solid var(--border);padding:25px 0}
+.intro-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.intro h2{font-size:20px;color:var(--navy)}
+.intro p{font-size:12px;color:var(--muted);max-width:680px}
+
+/* العناوين */
+.section{padding:68px 0}
+.section-heading{margin-bottom:30px}
+.section-heading small{color:var(--gold);font-weight:900;font-size:12px}
+.section-heading h2{color:var(--navy);font-size:30px;font-weight:900}
+.section-heading p{font-size:13px;color:var(--muted)}
+
+/* بطاقات المعارض */
+.exhibition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ex-card{background:white;border:1px solid var(--border);transition:.25s;display:flex;flex-direction:column}
+.ex-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.ex-image{height:220px;overflow:hidden;background:#ddd}
+.ex-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.ex-card:hover .ex-image img{transform:scale(1.04)}
+.ex-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.ex-number{font-size:11px;color:var(--gold);font-weight:900}
+.ex-body h3{font-size:19px;color:var(--navy);margin:5px 0}
+.ex-body p{font-size:12px;color:var(--muted);flex:1}
+.ex-body button{margin-top:18px;padding:12px 0 0;border:0;border-top:1px solid var(--border);background:white;text-align:right;color:var(--navy);font-weight:900;font-size:12px}
+.ex-body button span{color:var(--gold);margin-right:6px}
+
+/* إحصائيات */
+.stats{background:var(--navy);padding:35px 0;color:white}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stat strong{display:block;color:#d9bd8b;font-size:26px}
+.stat span{font-size:12px;color:#d3dce6}
+
+/* معرض الصور */
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.photo{position:relative;height:190px;overflow:hidden;background:#ddd;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.photo:hover img{transform:scale(1.06)}
+.photo-caption{position:absolute;bottom:0;right:0;left:0;padding:25px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:white;font-size:12px}
+
+/* مصادر المعرفة */
+.sources{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.source-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.source-item{border:1px solid var(--border);padding:20px;background:#fff}
+.source-item h3{font-size:15px;color:var(--navy)}
+.source-item p{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.source-item a{font-size:12px;color:#8c6d37;font-weight:800;text-decoration:none}
+
+/* الفوتر */
+.banner{background:var(--navy);color:white;padding:55px 0;text-align:center}
+.banner h2{font-size:24px;margin-bottom:8px}
+.banner p{font-size:13px;color:#cbd5df}
+.banner-line{width:45px;height:3px;background:var(--gold);margin:0 auto 17px}
+footer{background:#0b1b2d;color:white;padding:30px 0 15px}
+.footer-top{display:flex;justify-content:space-between;gap:25px;padding-bottom:20px}
+.footer-title{font-size:18px;font-weight:900}
+.footer-desc{font-size:12px;color:#aebaca;max-width:450px}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:15px;display:flex;justify-content:space-between;font-size:11px;color:#91a0b2}
+
+/* نافذة المعرض */
+.modal{display:none;position:fixed;inset:0;background:rgba(5,15,27,.85);z-index:50;padding:18px;overflow:auto;align-items:flex-start;justify-content:center}
+.modal.show{display:flex}
+.modal-box{width:min(950px,100%);background:#f8f9fa;margin:auto;position:relative}
+.close{position:sticky;top:10px;float:left;margin:10px 10px -52px 10px;width:42px;height:42px;background:white;border:0;color:var(--navy);font-size:25px;z-index:5}
+.modal-hero{height:340px;position:relative;background:var(--navy)}
+.modal-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,20,36,.8),transparent 75%)}
+.modal-hero-title{position:absolute;z-index:1;bottom:22px;right:28px;color:white}
+.modal-hero-title small{color:#e4c993;font-weight:800}
+.modal-hero-title h2{font-size:32px}
+.modal-content{padding:30px}
+.article-intro{font-size:14px;color:#526174;margin-bottom:28px}
+.article-block{margin:30px 0}
+.article-block h3{font-size:20px;color:var(--navy);border-right:3px solid var(--gold);padding-right:12px;margin-bottom:12px}
+.article-block p{font-size:13px;color:#586779;margin:10px 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.fact{background:white;border:1px solid var(--border);padding:17px}
+.fact strong{display:block;color:var(--gold);font-size:19px}
+.fact span{font-size:11px;color:var(--muted)}
+.timeline{border-right:2px solid #d9c59e;margin:20px 12px;padding-right:22px}
+.time-item{position:relative;margin:0 0 23px}
+.time-item:before{content:"";position:absolute;right:-29px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:3px solid #f8f9fa}
+.time-item strong{color:var(--navy);font-size:14px}
+.time-item p{font-size:12px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery figure{background:white;border:1px solid var(--border)}
+.gallery img{width:100%;height:145px;object-fit:cover;display:block;cursor:zoom-in}
+.gallery figcaption{padding:9px;font-size:11px;color:var(--muted)}
+.zoom-view{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:100;align-items:center;justify-content:center;padding:25px}
+.zoom-view.show{display:flex}
+.zoom-view img{max-width:95%;max-height:90vh;object-fit:contain}
+.zoom-close{position:absolute;top:20px;left:25px;background:none;color:white;border:0;font-size:35px}
+
+/* تجاوب */
+@media(max-width:850px){
+ .exhibition-grid{grid-template-columns:repeat(2,1fr)}
+ .photo-grid{grid-template-columns:repeat(2,1fr)}
+ .source-list{grid-template-columns:1fr}
 }
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(1160px, 92%);
-  margin: auto;
-}
-
-/* الواجهة الرئيسية */
-
-.hero {
-  min-height: 510px;
-  background: var(--navy);
-  color: white;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(12,29,49,.96), rgba(12,29,49,.72)),
-    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=85")
-    center/cover;
-}
-
-.hero-content {
-  position: relative;
-  max-width: 750px;
-  padding: 85px 0;
-}
-
-.hero-label {
-  color: #d7bd8c;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.hero h1 {
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.5;
-  margin: 17px 0;
-  font-weight: 900;
-}
-
-.hero h1 span {
-  color: #d7bd8c;
-}
-
-.hero p {
-  color: #d1dbe5;
-  font-size: 14px;
-  max-width: 610px;
-  line-height: 2.2;
-}
-
-.hero-button {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 12px 27px;
-  background: var(--gold);
-  color: #14263a;
-  font-size: 13px;
-  font-weight: 900;
-  text-decoration: none;
-  transition: background .2s;
-}
-
-.hero-button:hover {
-  background: #d3b77f;
-}
-
-/* شريط الترحيب */
-
-.welcome {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 27px 0;
-}
-
-.welcome-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
-
-.welcome h2 {
-  font-size: 20px;
-  color: var(--navy);
-  font-weight: 900;
-}
-
-.welcome p {
-  font-size: 12px;
-  color: var(--muted);
-  max-width: 650px;
-}
-
-/* المعارض */
-
-.exhibitions {
-  padding: 70px 0 85px;
-}
-
-.heading {
-  margin-bottom: 30px;
-}
-
-.heading small {
-  color: var(--gold);
-  font-weight: 900;
-  font-size: 12px;
-}
-
-.heading h2 {
-  font-size: 30px;
-  color: var(--navy);
-  font-weight: 900;
-  margin-top: 5px;
-}
-
-.heading p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 23px;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  transition: border-color .2s, transform .2s;
-}
-
-.card:hover {
-  border-color: var(--gold);
-  transform: translateY(-3px);
-}
-
-.card-image {
-  height: 215px;
-  background: #dce2e7;
-  overflow: hidden;
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.card-body {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.card-number {
-  font-size: 11px;
-  color: var(--gold);
-  font-weight: 900;
-}
-
-.card h3 {
-  font-size: 19px;
-  color: var(--navy);
-  margin: 6px 0 8px;
-}
-
-.card p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 2;
-  flex: 1;
-}
-
-.card button {
-  background: white;
-  border: 0;
-  border-top: 1px solid var(--border);
-  text-align: right;
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 900;
-  margin-top: 19px;
-  padding-top: 14px;
-}
-
-.card button span {
-  color: var(--gold);
-  margin-right: 6px;
-}
-
-.empty {
-  display: none;
-  grid-column: 1/-1;
-  background: white;
-  padding: 30px;
-  text-align: center;
-  color: var(--muted);
-}
-
-/* الرسالة الختامية */
-
-.banner {
-  background: var(--navy);
-  color: white;
-  padding: 58px 0;
-}
-
-.banner-content {
-  max-width: 850px;
-  text-align: center;
-  margin: auto;
-}
-
-.banner-line {
-  width: 45px;
-  height: 3px;
-  background: var(--gold);
-  margin: 0 auto 18px;
-}
-
-.banner h2 {
-  font-size: 25px;
-  margin-bottom: 11px;
-}
-
-.banner p {
-  font-size: 13px;
-  color: #d0d9e3;
-  line-height: 2.2;
-}
-
-/* التذييل */
-
-footer {
-  background: #0b1b2d;
-  color: white;
-  padding: 35px 0 18px;
-}
-
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  padding-bottom: 25px;
-}
-
-.footer-brand {
-  font-size: 18px;
-  font-weight: 900;
-}
-
-.footer-desc {
-  font-size: 12px;
-  color: #aebaca;
-  max-width: 400px;
-  margin-top: 8px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.footer-links a {
-  font-size: 12px;
-  color: #c8d1dc;
-  text-decoration: none;
-}
-
-.footer-bottom {
-  border-top: 1px solid #ffffff20;
-  padding-top: 16px;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: 11px;
-  color: #91a0b2;
-}
-
-/* نافذة تفاصيل المعرض */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(5,15,27,.82);
-  padding: 20px;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-}
-
-.modal.show {
-  display: flex;
-}
-
-.modal-box {
-  width: min(780px, 100%);
-  background: white;
-  max-height: 92vh;
-  overflow-y: auto;
-  position: relative;
-}
-
-.modal-close {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  background: white;
-  color: var(--navy);
-  font-size: 25px;
-  z-index: 2;
-}
-
-.modal-cover {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  display: block;
-  background: #ddd;
-}
-
-.modal-content {
-  padding: 28px;
-}
-
-.modal-content small {
-  color: var(--gold);
-  font-weight: 900;
-}
-
-.modal-content h2 {
-  font-size: 25px;
-  color: var(--navy);
-  margin: 5px 0 15px;
-}
-
-.modal-content p {
-  font-size: 13px;
-  line-height: 2.2;
-  color: #586779;
-  margin-bottom: 14px;
-}
-
-/* الجوال */
-
-@media(max-width: 850px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 600px) {
-  .hero {
-    min-height: 440px;
-  }
-
-  .hero-content {
-    padding: 60px 0;
-  }
-
-  .hero h1 {
-    font-size: 35px;
-  }
-
-  .welcome-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card-image {
-    height: 225px;
-  }
-
-  .heading h2 {
-    font-size: 25px;
-  }
-
-  .footer-top,
-  .footer-bottom {
-    flex-direction: column;
-  }
-
-  .banner h2 {
-    font-size: 21px;
-  }
+@media(max-width:600px){
+ .hero{min-height:450px}
+ .hero-content{padding:60px 0}
+ .hero h1{font-size:36px}
+ .intro-inner{display:block}
+ .intro p{margin-top:7px}
+ .exhibition-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:1fr}
+ .photo-grid{grid-template-columns:repeat(2,1fr)}
+ .photo{height:145px}
+ .section-heading h2{font-size:25px}
+ .modal-hero{height:240px}
+ .modal-hero-title h2{font-size:25px}
+ .modal-content{padding:18px}
+ .facts{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .gallery img{height:115px}
+ .footer-top,.footer-bottom{flex-direction:column}
 }
 </style>
 </head>
 
 <body>
 
-<!-- الواجهة الرئيسية: لا يوجد شريط علوي -->
-
-<section class="hero" id="home">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-label">المتحف الحضاري • منصة ثقافية رقمية</div>
-
-      <h1>
-        رحلة في <span>تاريخ الإنسان</span><br>
-        واكتشافاته
-      </h1>
-
-      <p>
-        اكتشف محطات من تاريخ الطيران والفضاء والحضارات الإنسانية،
-        وتعرّف على الإنجازات العلمية والتقنية التي ساهمت في بناء عالمنا.
-      </p>
-
-      <a href="#exhibitions" class="hero-button">استكشف المعارض</a>
-    </div>
+<section class="hero">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">منصة ثقافية ومعرفية رقمية</div>
+   <h1>رحلة في <span>تاريخ الإنسان</span><br>واكتشافاته</h1>
+   <p>اكتشف تاريخ الحضارات والعلوم والاختراعات، وتعرّف على المحطات التي غيّرت مسيرة البشرية من الماضي إلى الحاضر.</p>
+   <a class="hero-btn" href="#exhibitions">استكشف المعارض</a>
   </div>
+ </div>
 </section>
 
-<section class="welcome">
-  <div class="container welcome-inner">
-    <h2>مرحباً بك في المتحف الحضاري</h2>
-    <p>
-      مساحة رقمية للتعلم والاستكشاف، تجمع موضوعات التاريخ والعلوم
-      والتقنية في تجربة منظمة وسهلة التصفح.
-    </p>
-  </div>
+<section class="intro">
+ <div class="container intro-inner">
+  <h2>المتحف الحضاري</h2>
+  <p>موسوعة رقمية تجمع المعرفة التاريخية والعلمية في معارض متخصصة، مدعومة بالصور والمعلومات والمحطات الزمنية.</p>
+ </div>
 </section>
 
-<section class="exhibitions" id="exhibitions">
-  <div class="container">
-
-    <div class="heading">
-      <small>المجموعات الدائمة</small>
-      <h2>المعارض والأقسام</h2>
-      <p>اختر معرضاً لبدء رحلتك المعرفية والاطلاع على محتواه.</p>
-    </div>
-
-    <div class="grid">
-
-      <article class="card">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85" alt="طائرة في السماء" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-number">المعرض 01</div>
-          <h3>تاريخ الطيران</h3>
-          <p>من المحاولات الأولى للطيران إلى الطائرات الحديثة وتطور النقل الجوي حول العالم.</p>
-          <button data-open="aviation">دخول المعرض <span>←</span></button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85" alt="الأرض من الفضاء" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-number">المعرض 02</div>
-          <h3>الفضاء والاستكشاف</h3>
-          <p>تعرف على المجموعة الشمسية والرحلات الفضائية والأقمار الصناعية وأسرار الكون.</p>
-          <button data-open="space">دخول المعرض <span>←</span></button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=85" alt="عمارة إسلامية" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-number">المعرض 03</div>
-          <h3>الحضارة الإسلامية</h3>
-          <p>إسهامات العلماء المسلمين في الطب والرياضيات والفلك والهندسة والعمارة.</p>
-          <button data-open="islamic">دخول المعرض <span>←</span></button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="مكونات إلكترونية" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-number">المعرض 04</div>
-          <h3>التقنية والحواسيب</h3>
-          <p>رحلة تطور الحاسوب والإنترنت والاتصالات والتقنيات الرقمية الحديثة.</p>
-          <button data-open="technology">دخول المعرض <span>←</span></button>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=85" alt="آثار تاريخية" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-number">المعرض 05</div>
-          <h3>حضارات العالم</h3>
-          <p>اكتشف حضارات العالم القديم ومدنها وآثارها وإنجازاتها الثقافية والعلمية.</p>
-          <button data-open="civilizations">دخول المعرض <span>←</span></button>
-        </div>
-      </article>
-
-    </div>
+<section class="section" id="exhibitions">
+ <div class="container">
+  <div class="section-heading">
+   <small>المجموعات الدائمة</small>
+   <h2>المعارض الرئيسية</h2>
+   <p>اختر أحد المعارض للتعرف على تاريخه وأبرز إنجازاته ومحطاته المهمة.</p>
   </div>
+
+  <div class="exhibition-grid" id="exhibitionGrid"></div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>05</strong><span>معارض معرفية رئيسية</span></div>
+  <div class="stat"><strong>20+</strong><span>محطة تاريخية وعلمية</span></div>
+  <div class="stat"><strong>15+</strong><span>صورة توضيحية في المعارض</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-heading">
+   <small>توثيق بصري</small>
+   <h2>مختارات من المعارض</h2>
+   <p>مجموعة من الصور التي تعرض موضوعات من التاريخ والعلوم والاستكشاف.</p>
+  </div>
+  <div class="photo-grid" id="photoGrid"></div>
+ </div>
+</section>
+
+<section class="section sources">
+ <div class="container">
+  <div class="section-heading">
+   <small>للمعرفة والتوسع</small>
+   <h2>مصادر ومراجع خارجية</h2>
+   <p>روابط لمؤسسات ومجموعات معرفية تساعد الزائر على التوسع في البحث.</p>
+  </div>
+  <div class="source-list">
+   <div class="source-item">
+    <h3>وكالة ناسا</h3>
+    <p>صور ومواد علمية عن الفضاء والرحلات والاستكشاف.</p>
+    <a href="https://www.nasa.gov/images/" target="_blank" rel="noopener">زيارة مكتبة الصور ←</a>
+   </div>
+   <div class="source-item">
+    <h3>متحف الطيران والفضاء الوطني</h3>
+    <p>مجموعات تاريخية ووثائق وصور عن الطيران والفضاء.</p>
+    <a href="https://airandspace.si.edu/" target="_blank" rel="noopener">زيارة المتحف ←</a>
+   </div>
+   <div class="source-item">
+    <h3>اليونسكو</h3>
+    <p>مصادر عن التراث الإنساني والثقافات والحضارات.</p>
+    <a href="https://www.unesco.org/" target="_blank" rel="noopener">زيارة الموقع ←</a>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section class="banner">
-  <div class="container banner-content">
-    <div class="banner-line"></div>
-    <h2>التاريخ مصدر المعرفة، والاكتشاف بداية المستقبل</h2>
-    <p>
-      نقدم محتوى ثقافياً وتعليمياً يسلط الضوء على إنجازات الإنسان
-      وتطور الحضارات عبر العصور.
-    </p>
-  </div>
+ <div class="container">
+  <div class="banner-line"></div>
+  <h2>المعرفة تحفظ الماضي وتفتح آفاق المستقبل</h2>
+  <p>رحلة معرفية في تاريخ الإنسان وعلومه وحضاراته.</p>
+ </div>
 </section>
 
 <footer>
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <div class="footer-brand">المتحف الحضاري</div>
-        <p class="footer-desc">
-          منصة ثقافية رقمية للتعريف بتاريخ الإنسان والعلوم والحضارات.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="#home">الرئيسية</a>
-        <a href="#exhibitions">المعارض</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 المتحف الحضاري</span>
-      <span>منصة ثقافية وتعليمية رقمية</span>
-    </div>
+ <div class="container">
+  <div class="footer-top">
+   <div>
+    <div class="footer-title">المتحف الحضاري</div>
+    <p class="footer-desc">منصة ثقافية رقمية تهدف إلى تقديم المعرفة التاريخية والعلمية بأسلوب بصري منظم.</p>
+   </div>
+   <div class="footer-desc">المعارض الرقمية • التاريخ • العلوم • الحضارات</div>
   </div>
+  <div class="footer-bottom">
+   <span>© 2026 المتحف الحضاري</span>
+   <span>منصة ثقافية وتعليمية رقمية</span>
+  </div>
+ </div>
 </footer>
 
-<!-- نافذة المعارض -->
-
-<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-  <div class="modal-box">
-    <button class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
-    <img class="modal-cover" id="detailImage" src="" alt="">
-    <div class="modal-content">
-      <small>من المجموعة الدائمة</small>
-      <h2 id="detailTitle"></h2>
-      <div id="detailParagraphs"></div>
-    </div>
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <button class="close" id="closeModal" aria-label="إغلاق">×</button>
+  <div class="modal-hero">
+   <img id="modalCover" src="" alt="">
+   <div class="modal-hero-title">
+    <small id="modalCategory"></small>
+    <h2 id="modalTitle"></h2>
+   </div>
   </div>
+  <div class="modal-content" id="modalContent"></div>
+ </div>
+</div>
+
+<div class="zoom-view" id="zoomView">
+ <button class="zoom-close" id="zoomClose">×</button>
+ <img id="zoomImage" src="" alt="صورة مكبرة">
 </div>
 
 <script>
-"use strict";
+const exhibitions = [
+{
+ id:"aviation", number:"01", title:"تاريخ الطيران",
+ short:"من المحاولات الأولى للطيران إلى الطائرات الحديثة وتطور النقل الجوي.",
+ cover:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
+ intro:"يمثل الطيران أحد أهم التحولات التقنية في التاريخ الحديث. فقد نقل الإنسان من حلم التحليق إلى بناء منظومة عالمية تربط المدن والقارات.",
+ facts:[["1903","رحلة الأخوين رايت"],["1930s","تطور الطيران التجاري"],["اليوم","شبكات طيران عالمية"]],
+ sections:[
+  ["البدايات الأولى للطيران","حاول الإنسان منذ القدم فهم كيفية تحليق الطيور، وظهرت تصورات وآلات تجريبية متعددة. ومع تطور العلوم والمواد والهندسة، أصبح بناء آلة طائرة أمراً ممكناً."],
+  ["الأخوان رايت","في عام 1903 نفذ أورفيل وويلبر رايت رحلة بطائرة تعمل بمحرك وتتمتع بالتحكم، وهو إنجاز يعد محطة أساسية في تاريخ الطيران الحديث."],
+  ["عصر الطيران التجاري","تطورت المحركات والهياكل وأنظمة الملاحة، وبدأت شركات الطيران في توسيع شبكات الرحلات، فأصبح السفر الجوي جزءاً مهماً من النقل العالمي."],
+  ["الطيران في العصر الحديث","تعتمد الطائرات الحديثة على أنظمة متقدمة للملاحة والاتصالات والسلامة، كما تتواصل الأبحاث في كفاءة الوقود والمواد والتصاميم الجديدة."]
+ ],
+ timeline:[["قبل القرن العشرين","محاولات وتجارب متعددة لفهم الطيران."],["1903","رحلة الأخوين رايت الناجحة."],["1914","بداية خدمة جوية منتظمة لنقل الركاب."],["منتصف القرن العشرين","انتشار الطائرات النفاثة التجارية."],["العصر الحديث","تطور الطائرات وأنظمة الملاحة والاتصال."]],
+ images:[
+  ["https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=85","طائرة أثناء التحليق"],
+  ["https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85","مشهد جوي للطائرة"],
+  ["https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=900&q=85","مطار وطائرات"],
+  ["https://images.unsplash.com/photo-1506947411487-a56738267384?auto=format&fit=crop&w=900&q=85","الطيران والاستكشاف"]
+ ]
+},
+{
+ id:"space", number:"02", title:"الفضاء والاستكشاف",
+ short:"اكتشف المجموعة الشمسية والرحلات الفضائية والأقمار الصناعية وأسرار الكون.",
+ cover:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85",
+ intro:"فتح استكشاف الفضاء آفاقاً جديدة للعلم، وساعد على فهم الأرض والكواكب والنجوم، كما أسهم في تطوير تقنيات الاتصالات والملاحة ومراقبة البيئة.",
+ facts:[["1957","إطلاق سبوتنيك 1"],["1969","أول هبوط بشري على القمر"],["آلاف","الأقمار الصناعية في المدار"]],
+ sections:[
+  ["ما هو الفضاء؟","الفضاء هو الامتداد الواسع خارج الغلاف الجوي للأرض، ويضم الكواكب والنجوم والمجرات والأجرام السماوية المختلفة."],
+  ["بداية عصر الفضاء","في عام 1957 أطلق الاتحاد السوفيتي سبوتنيك 1، أول قمر صناعي اصطناعي يدور حول الأرض، وكان ذلك بداية مرحلة جديدة من الاستكشاف الفضائي."],
+  ["الإنسان على القمر","في عام 1969 حققت مهمة أبولو 11 إنجازاً تاريخياً بوصول أول إنسان إلى سطح القمر، وأظهرت قدرة التعاون العلمي والهندسي على تحقيق أهداف معقدة."],
+  ["الأقمار الصناعية","تستخدم الأقمار الصناعية في الاتصالات والملاحة ورصد الطقس ومراقبة الأرض، وتوفر بيانات مهمة للعلماء والمؤسسات."],
+  ["استكشاف الكواكب","تستخدم المركبات الروبوتية والمسابير لدراسة الكواكب والأقمار، وجمع الصور والقياسات التي تساعد العلماء على فهم النظام الشمسي."]
+ ],
+ timeline:[["1957","إطلاق سبوتنيك 1."],["1961","أول رحلة بشرية إلى الفضاء."],["1969","هبوط أبولو 11 على القمر."],["1990","إطلاق تلسكوب هابل الفضائي."],["1998","بدء تجميع محطة الفضاء الدولية."],["2021","إطلاق تلسكوب جيمس ويب الفضائي."]],
+ images:[
+  ["https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85","الأرض من الفضاء"],
+  ["https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85","مشهد للأرض والفضاء"],
+  ["https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85","مشهد كوني"],
+  ["https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=900&q=85","كوكب في الفضاء"]
+ ]
+},
+{
+ id:"islamic", number:"03", title:"الحضارة الإسلامية",
+ short:"إسهامات العلماء المسلمين في الطب والرياضيات والفلك والهندسة والعمارة.",
+ cover:"https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85",
+ intro:"شهدت الحضارة الإسلامية ازدهاراً علمياً وثقافياً امتد عبر مناطق واسعة، وأسهم العلماء والمترجمون والمهندسون في تطوير المعرفة ونقلها.",
+ facts:[["الجبر","من أبرز إسهامات الخوارزمي"],["الطب","مؤلفات ابن سينا والرازي"],["الفلك","مراصد وجداول فلكية"]],
+ sections:[
+  ["بيت الحكمة وحركة الترجمة","شهدت مدن مثل بغداد نشاطاً علمياً واسعاً، وجرى جمع الكتب وترجمتها ودراستها، مما ساعد على تداول المعارف بين الثقافات."],
+  ["الرياضيات والجبر","ارتبط اسم محمد بن موسى الخوارزمي بتطور علم الجبر، وأسهمت أعماله في تاريخ الرياضيات وانتقال المعارف الحسابية."],
+  ["الطب والصيدلة","قدم أطباء مثل ابن سينا والرازي مؤلفات مؤثرة في تاريخ الطب، واهتم العلماء بوصف الأمراض ودراسة الأدوية وتنظيم المعرفة الطبية."],
+  ["الفلك والعلوم","طور علماء الفلك أدوات الرصد والجداول الفلكية، واهتموا بقياس الزمن ومواقع الأجرام السماوية."],
+  ["العمارة والفنون","تميزت العمارة الإسلامية بتنوع عناصرها، ومنها الأقواس والقباب والزخارف الهندسية والخط العربي، مع اختلاف الأساليب بين المناطق والعصور."]
+ ],
+ timeline:[["القرن الثامن","ازدهار حركة الترجمة والعلوم في بغداد."],["القرن التاسع","أعمال مهمة في الرياضيات والفلك."],["القرن العاشر","تطور المستشفيات والمعرفة الطبية."],["القرن الحادي عشر","مؤلفات علمية بارزة في الطب والبصريات."],["القرون اللاحقة","استمرار تطور العمارة والفلك والعلوم في مناطق متعددة."]],
+ images:[
+  ["https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=85","عمارة إسلامية"],
+  ["https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=85","تفاصيل معمارية"],
+  ["https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=900&q=85","قبة وزخارف"],
+  ["https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=900&q=85","زخارف هندسية"]
+ ]
+},
+{
+ id:"technology", number:"04", title:"التقنية والحواسيب",
+ short:"رحلة تطور الحاسوب والإنترنت والاتصالات والتقنيات الرقمية الحديثة.",
+ cover:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+ intro:"أحدثت الحوسبة والاتصالات تحولاً كبيراً في حياة الإنسان، وغيرت طرق العمل والتعليم والتواصل وإنتاج المعرفة.",
+ facts:[["1940s","ظهور الحواسيب الإلكترونية"],["1989","اقتراح شبكة الويب العالمية"],["اليوم","عصر الحوسبة الذكية"]],
+ sections:[
+  ["البدايات الحسابية","استخدم الإنسان أدوات مختلفة لإجراء العمليات الحسابية، ثم ظهرت آلات ميكانيكية ساعدت على تنفيذ الحسابات بصورة أسرع."],
+  ["الحواسيب الإلكترونية","خلال القرن العشرين تطورت الحواسيب الإلكترونية، وانتقلت من أجهزة كبيرة مخصصة للمؤسسات إلى أجهزة أصغر وأكثر قدرة."],
+  ["المعالجات والرقائق","أتاح تطور الدوائر المتكاملة والمعالجات وضع قدرات حوسبية كبيرة في أجهزة صغيرة، ومهد ذلك لانتشار الحواسيب الشخصية."],
+  ["الإنترنت والويب","ساهمت شبكات الحاسوب في ربط المؤسسات والأفراد، ثم ساعد ظهور الويب على نشر المعلومات والوصول إليها عبر المتصفحات."],
+  ["التقنيات الحديثة","تشمل التقنيات الحديثة الحوسبة السحابية والهواتف الذكية والروبوتات والذكاء الاصطناعي، وتستخدم في مجالات متنوعة."]
+ ],
+ timeline:[["1940s","ظهور حواسيب إلكترونية مبكرة."],["1971","تقديم معالج دقيق تجاري."],["1981","انتشار الحواسيب الشخصية."],["1989","اقتراح شبكة الويب العالمية."],["1990s","اتساع استخدام الإنترنت."],["العصر الحديث","الهواتف الذكية والحوسبة السحابية والذكاء الاصطناعي."]],
+ images:[
+  ["https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85","مكونات إلكترونية"],
+  ["https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85","العمل التقني"],
+  ["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85","التواصل الرقمي"],
+  ["https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85","الأمن والتقنية"]
+ ]
+},
+{
+ id:"civilizations", number:"05", title:"حضارات العالم",
+ short:"تعرف على حضارات العالم القديم ومدنها وآثارها وإنجازاتها الثقافية والعلمية.",
+ cover:"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85",
+ intro:"تطورت الحضارات الإنسانية في مناطق متعددة من العالم، وتركت آثاراً مادية وثقافية تكشف عن أساليب الحياة والعلوم والفنون والتنظيم الاجتماعي.",
+ facts:[["بلاد الرافدين","من أقدم مراكز المدن والكتابة"],["مصر القديمة","عمارة وفنون ومعرفة"],["اليونان","فلسفة وعلوم وفنون"]],
+ sections:[
+  ["حضارة بلاد الرافدين","نشأت مدن وممالك قديمة بين نهري دجلة والفرات، وظهرت الكتابة المسمارية وأنظمة إدارية وتجارية ساعدت على تنظيم المجتمعات."],
+  ["مصر القديمة","اشتهرت الحضارة المصرية القديمة بالعمارة الضخمة والفنون والكتابة الهيروغليفية، وتركت آثاراً ومعابد ومقابر تاريخية بارزة."],
+  ["الحضارة اليونانية","أسهمت المدن اليونانية القديمة في الفلسفة والرياضيات والطب والمسرح والفنون، وترك مفكروها أثراً واسعاً في تاريخ الفكر."],
+  ["الحضارة الرومانية","تميزت روما القديمة بالطرق والجسور والقنوات المائية والمنشآت العامة، كما تركت أثراً مهماً في القانون والإدارة والعمارة."],
+  ["التبادل بين الحضارات","انتقلت الأفكار والسلع والعلوم عبر التجارة والرحلات والترجمة، وأسهم التواصل بين المجتمعات في تطور المعرفة الإنسانية."]
+ ],
+ timeline:[["الألفية الرابعة قبل الميلاد","ظهور مدن ومراكز حضرية في بلاد الرافدين."],["الألفية الثالثة قبل الميلاد","ازدهار الدولة المصرية القديمة."],["القرن الخامس قبل الميلاد","ازدهار الفلسفة والفنون اليونانية."],["القرن الأول قبل الميلاد","اتساع النفوذ الروماني."],["العصور اللاحقة","تواصل التبادل الثقافي والعلمي بين المناطق."]],
+ images:[
+  ["https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85","آثار تاريخية"],
+  ["https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=85","آثار مصر القديمة"],
+  ["https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=900&q=85","تفاصيل أثرية"],
+  ["https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=85","عمارة تاريخية"]
+ ]
+}
+];
 
-const exhibitions = {
-  aviation: {
-    title: "تاريخ الطيران",
-    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
-    paragraphs: [
-      "بدأ حلم الطيران منذ قرون، عندما حاول الإنسان فهم حركة الطيور وطرق التحليق في الهواء. وتطورت هذه الأفكار مع تقدم العلوم والهندسة.",
-      "في عام 1903 حقق الأخوان أورفيل وويلبر رايت إنجازاً مهماً برحلة طيران ناجحة لطائرة تعمل بمحرك، وكان ذلك من أبرز المحطات في تاريخ الطيران الحديث.",
-      "شهدت الطائرات بعد ذلك تطورات كبيرة في التصميم والمحركات وأنظمة الملاحة، وأصبحت وسيلة أساسية لنقل الأشخاص والبضائع بين دول العالم.",
-      "يعرض هذا المعرض مراحل تطور الطيران وأثره في السفر والتجارة والاتصال بين المجتمعات."
-    ]
-  },
+const grid=document.getElementById("exhibitionGrid");
+const photoGrid=document.getElementById("photoGrid");
+const modal=document.getElementById("detailModal");
 
-  space: {
-    title: "الفضاء والاستكشاف",
-    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85",
-    paragraphs: [
-      "ساعدت المراصد والتلسكوبات والأبحاث الفلكية الإنسان على توسيع معرفته بالكون والأجرام السماوية.",
-      "شهد القرن العشرون انطلاق عصر استكشاف الفضاء، وأصبحت الرحلات الفضائية وسيلة لدراسة الأرض والقمر والكواكب.",
-      "تؤدي الأقمار الصناعية أدواراً مهمة في الاتصالات والملاحة ومراقبة الطقس ودراسة البيئة.",
-      "يتناول المعرض المجموعة الشمسية والرحلات الفضائية والتقنيات التي ساعدت الإنسان على استكشاف الفضاء."
-    ]
-  },
-
-  islamic: {
-    title: "الحضارة الإسلامية",
-    image: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85",
-    paragraphs: [
-      "شهدت الحضارة الإسلامية ازدهاراً علمياً وثقافياً واسعاً، وأسهم العلماء في تطوير المعارف ونقلها بين الحضارات.",
-      "ارتبط اسم الخوارزمي بتطور علم الجبر، وأسهم علماء آخرون في الرياضيات والهندسة والفلك.",
-      "وفي الطب، ترك ابن سينا والرازي مؤلفات بارزة في تاريخ المعرفة الطبية، كما تطورت المؤسسات الصحية والتعليمية.",
-      "امتد الإبداع إلى العمارة والبصريات والجغرافيا، وظهرت مراكز علمية وثقافية في مدن متعددة."
-    ]
-  },
-
-  technology: {
-    title: "التقنية والحواسيب",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
-    paragraphs: [
-      "بدأت الحوسبة الحديثة بأجهزة ضخمة ومعقدة، ثم تطورت مع تقدم الإلكترونيات والمعالجات لتصبح الحواسيب أصغر وأكثر قدرة.",
-      "ساهم انتشار الحواسيب الشخصية وشبكات الاتصال في تغيير أساليب العمل والتعليم وتبادل المعلومات.",
-      "أصبح الإنترنت جزءاً أساسياً من الحياة اليومية، وتوسعت استخدامات التقنية في الطب والصناعة والبحث العلمي.",
-      "يستعرض المعرض تاريخ الحاسوب والإنترنت والهواتف الذكية ومفاهيم التقنية الحديثة."
-    ]
-  },
-
-  civilizations: {
-    title: "حضارات العالم",
-    image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85",
-    paragraphs: [
-      "نشأت الحضارات القديمة في مناطق متعددة من العالم، وارتبط تطورها بالزراعة والاستقرار وبناء المدن وظهور الكتابة.",
-      "في بلاد الرافدين ظهرت مدن وممالك قديمة، وأسهمت الكتابة المسمارية في توثيق شؤون الإدارة والتجارة والحياة اليومية.",
-      "وفي مصر القديمة تطورت العمارة والفنون والعلوم، وتركت الحضارة المصرية آثاراً ومعالم تاريخية بارزة.",
-      "كما أسهمت الحضارات اليونانية والرومانية وغيرها في الفلسفة والقانون والعمارة والفنون."
-    ]
-  }
-};
-
-const modal = document.getElementById("detailModal");
-const detailImage = document.getElementById("detailImage");
-const detailTitle = document.getElementById("detailTitle");
-const detailParagraphs = document.getElementById("detailParagraphs");
-
-function openExhibition(key) {
-  const item = exhibitions[key];
-  if (!item) return;
-
-  detailTitle.textContent = item.title;
-  detailImage.src = item.image;
-  detailImage.alt = item.title;
-  detailParagraphs.replaceChildren();
-
-  item.paragraphs.forEach(text => {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-    detailParagraphs.appendChild(paragraph);
-  });
-
-  modal.classList.add("show");
-  document.body.style.overflow = "hidden";
+function makeCard(item){
+ return `
+ <article class="ex-card">
+  <div class="ex-image"><img src="${item.cover}" alt="${item.title}" loading="lazy"></div>
+  <div class="ex-body">
+   <div class="ex-number">المعرض ${item.number}</div>
+   <h3>${item.title}</h3>
+   <p>${item.short}</p>
+   <button data-exhibit="${item.id}">استكشف المعرض <span>←</span></button>
+  </div>
+ </article>`;
 }
 
-function closeExhibition() {
-  modal.classList.remove("show");
-  document.body.style.overflow = "";
+grid.innerHTML=exhibitions.map(makeCard).join("");
+
+const allPhotos=[];
+exhibitions.forEach(item=>{
+ item.images.forEach(photo=>{
+  allPhotos.push({url:photo[0],caption:photo[1],title:item.title});
+ });
+});
+
+photoGrid.innerHTML=allPhotos.slice(0,12).map((photo,index)=>`
+ <div class="photo" data-photo="${index}">
+  <img src="${photo.url}" alt="${photo.caption}" loading="lazy">
+  <div class="photo-caption">${photo.caption}</div>
+ </div>
+`).join("");
+
+function openExhibition(id){
+ const item=exhibitions.find(x=>x.id===id);
+ if(!item)return;
+
+ document.getElementById("modalCover").src=item.cover;
+ document.getElementById("modalCover").alt=item.title;
+ document.getElementById("modalCategory").textContent="المعرض "+item.number+" • مجموعة دائمة";
+ document.getElementById("modalTitle").textContent=item.title;
+
+ const content=document.getElementById("modalContent");
+
+ const facts=`
+ <div class="facts">
+ ${item.facts.map(f=>`<div class="fact"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join("")}
+ </div>`;
+
+ const sections=item.sections.map(s=>`
+ <div class="article-block">
+  <h3>${s[0]}</h3>
+  <p>${s[1]}</p>
+ </div>`).join("");
+
+ const timeline=`
+ <div class="article-block">
+  <h3>المحطات الزمنية</h3>
+  <div class="timeline">
+   ${item.timeline.map(t=>`
+    <div class="time-item">
+     <strong>${t[0]}</strong>
+     <p>${t[1]}</p>
+    </div>`).join("")}
+  </div>
+ </div>`;
+
+ const gallery=`
+ <div class="article-block">
+  <h3>معرض الصور</h3>
+  <div class="gallery">
+   ${item.images.map((im,i)=>`
+    <figure>
+     <img src="${im[0]}" alt="${im[1]}" data-zoom="${im[0]}" loading="lazy">
+     <figcaption>${im[1]}</figcaption>
+    </figure>`).join("")}
+  </div>
+ </div>`;
+
+ content.innerHTML=`
+  <p class="article-intro">${item.intro}</p>
+  <div class="article-block"><h3>معلومات أساسية</h3>${facts}</div>
+  ${sections}
+  ${timeline}
+  ${gallery}
+ `;
+
+ modal.classList.add("show");
+ document.body.style.overflow="hidden";
 }
 
-document.querySelectorAll("[data-open]").forEach(button => {
-  button.addEventListener("click", () => {
-    openExhibition(button.dataset.open);
-  });
+function closeExhibition(){
+ modal.classList.remove("show");
+ document.body.style.overflow="";
+}
+
+grid.addEventListener("click",e=>{
+ const button=e.target.closest("[data-exhibit]");
+ if(button)openExhibition(button.dataset.exhibit);
 });
 
-document.getElementById("closeModal").addEventListener("click", closeExhibition);
+document.getElementById("closeModal").addEventListener("click",closeExhibition);
 
-modal.addEventListener("click", event => {
-  if (event.target === modal) closeExhibition();
+modal.addEventListener("click",e=>{
+ if(e.target===modal)closeExhibition();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeExhibition();
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeExhibition();
+  document.getElementById("zoomView").classList.remove("show");
+ }
+});
+
+const zoomView=document.getElementById("zoomView");
+const zoomImage=document.getElementById("zoomImage");
+
+function showZoom(url){
+ zoomImage.src=url;
+ zoomView.classList.add("show");
+}
+
+photoGrid.addEventListener("click",e=>{
+ const photo=e.target.closest("[data-photo]");
+ if(photo){
+  const item=allPhotos[Number(photo.dataset.photo)];
+  if(item)showZoom(item.url);
+ }
+});
+
+document.getElementById("modalContent").addEventListener("click",e=>{
+ const image=e.target.closest("[data-zoom]");
+ if(image)showZoom(image.dataset.zoom);
+});
+
+document.getElementById("zoomClose").addEventListener("click",()=>{
+ zoomView.classList.remove("show");
+});
+
+zoomView.addEventListener("click",e=>{
+ if(e.target===zoomView)zoomView.classList.remove("show");
 });
 </script>
 
