@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتحف الحضاري | المعارض الرقمية</title>
+<meta name="description" content="رحلة رقمية لاستكشاف تاريخ الطيران والفضاء والحضارات والتقنية.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #10243d;
+  --navy2: #1b3858;
+  --gold: #b99a62;
+  --background: #f4f5f6;
+  --white: #fff;
+  --text: #26384a;
+  --muted: #738092;
+  --border: #e1e5e9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+  min-height: 510px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(12,29,49,.96), rgba(12,29,49,.72)),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 750px;
+  padding: 85px 0;
+}
+
+.hero-label {
+  color: #d7bd8c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.5;
+  margin: 17px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #d7bd8c;
+}
+
+.hero p {
+  color: #d1dbe5;
+  font-size: 14px;
+  max-width: 610px;
+  line-height: 2.2;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 27px;
+  background: var(--gold);
+  color: #14263a;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.hero-button:hover {
+  background: #d3b77f;
+}
+
+/* شريط الترحيب */
+
+.welcome {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 27px 0;
+}
+
+.welcome-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.welcome h2 {
+  font-size: 20px;
+  color: var(--navy);
+  font-weight: 900;
+}
+
+.welcome p {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 650px;
+}
+
+/* المعارض */
+
+.exhibitions {
+  padding: 70px 0 85px;
+}
+
+.heading {
+  margin-bottom: 30px;
+}
+
+.heading small {
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.heading h2 {
+  font-size: 30px;
+  color: var(--navy);
+  font-weight: 900;
+  margin-top: 5px;
+}
+
+.heading p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color .2s, transform .2s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.card-image {
+  height: 215px;
+  background: #dce2e7;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-number {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.card h3 {
+  font-size: 19px;
+  color: var(--navy);
+  margin: 6px 0 8px;
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2;
+  flex: 1;
+}
+
+.card button {
+  background: white;
+  border: 0;
+  border-top: 1px solid var(--border);
+  text-align: right;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 900;
+  margin-top: 19px;
+  padding-top: 14px;
+}
+
+.card button span {
+  color: var(--gold);
+  margin-right: 6px;
+}
+
+.empty {
+  display: none;
+  grid-column: 1/-1;
+  background: white;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* الرسالة الختامية */
+
+.banner {
+  background: var(--navy);
+  color: white;
+  padding: 58px 0;
+}
+
+.banner-content {
+  max-width: 850px;
+  text-align: center;
+  margin: auto;
+}
+
+.banner-line {
+  width: 45px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0 auto 18px;
+}
+
+.banner h2 {
+  font-size: 25px;
+  margin-bottom: 11px;
+}
+
+.banner p {
+  font-size: 13px;
+  color: #d0d9e3;
+  line-height: 2.2;
+}
+
+/* التذييل */
+
+footer {
+  background: #0b1b2d;
+  color: white;
+  padding: 35px 0 18px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 25px;
+}
+
+.footer-brand {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.footer-desc {
+  font-size: 12px;
+  color: #aebaca;
+  max-width: 400px;
+  margin-top: 8px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #c8d1dc;
+  text-decoration: none;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ffffff20;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 11px;
+  color: #91a0b2;
+}
+
+/* نافذة تفاصيل المعرض */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5,15,27,.82);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: min(780px, 100%);
+  background: white;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: white;
+  color: var(--navy);
+  font-size: 25px;
+  z-index: 2;
+}
+
+.modal-cover {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  background: #ddd;
+}
+
+.modal-content {
+  padding: 28px;
+}
+
+.modal-content small {
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.modal-content h2 {
+  font-size: 25px;
+  color: var(--navy);
+  margin: 5px 0 15px;
+}
+
+.modal-content p {
+  font-size: 13px;
+  line-height: 2.2;
+  color: #586779;
+  margin-bottom: 14px;
+}
+
+/* الجوال */
+
+@media(max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero-content {
+    padding: 60px 0;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .welcome-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-image {
+    height: 225px;
+  }
+
+  .heading h2 {
+    font-size: 25px;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .banner h2 {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الواجهة الرئيسية: لا يوجد شريط علوي -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label">المتحف الحضاري • منصة ثقافية رقمية</div>
+
+      <h1>
+        رحلة في <span>تاريخ الإنسان</span><br>
+        واكتشافاته
+      </h1>
+
+      <p>
+        اكتشف محطات من تاريخ الطيران والفضاء والحضارات الإنسانية،
+        وتعرّف على الإنجازات العلمية والتقنية التي ساهمت في بناء عالمنا.
+      </p>
+
+      <a href="#exhibitions" class="hero-button">استكشف المعارض</a>
+    </div>
+  </div>
+</section>
+
+<section class="welcome">
+  <div class="container welcome-inner">
+    <h2>مرحباً بك في المتحف الحضاري</h2>
+    <p>
+      مساحة رقمية للتعلم والاستكشاف، تجمع موضوعات التاريخ والعلوم
+      والتقنية في تجربة منظمة وسهلة التصفح.
+    </p>
+  </div>
+</section>
+
+<section class="exhibitions" id="exhibitions">
+  <div class="container">
+
+    <div class="heading">
+      <small>المجموعات الدائمة</small>
+      <h2>المعارض والأقسام</h2>
+      <p>اختر معرضاً لبدء رحلتك المعرفية والاطلاع على محتواه.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85" alt="طائرة في السماء" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-number">المعرض 01</div>
+          <h3>تاريخ الطيران</h3>
+          <p>من المحاولات الأولى للطيران إلى الطائرات الحديثة وتطور النقل الجوي حول العالم.</p>
+          <button data-open="aviation">دخول المعرض <span>←</span></button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85" alt="الأرض من الفضاء" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-number">المعرض 02</div>
+          <h3>الفضاء والاستكشاف</h3>
+          <p>تعرف على المجموعة الشمسية والرحلات الفضائية والأقمار الصناعية وأسرار الكون.</p>
+          <button data-open="space">دخول المعرض <span>←</span></button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=85" alt="عمارة إسلامية" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-number">المعرض 03</div>
+          <h3>الحضارة الإسلامية</h3>
+          <p>إسهامات العلماء المسلمين في الطب والرياضيات والفلك والهندسة والعمارة.</p>
+          <button data-open="islamic">دخول المعرض <span>←</span></button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="مكونات إلكترونية" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-number">المعرض 04</div>
+          <h3>التقنية والحواسيب</h3>
+          <p>رحلة تطور الحاسوب والإنترنت والاتصالات والتقنيات الرقمية الحديثة.</p>
+          <button data-open="technology">دخول المعرض <span>←</span></button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=85" alt="آثار تاريخية" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-number">المعرض 05</div>
+          <h3>حضارات العالم</h3>
+          <p>اكتشف حضارات العالم القديم ومدنها وآثارها وإنجازاتها الثقافية والعلمية.</p>
+          <button data-open="civilizations">دخول المعرض <span>←</span></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="container banner-content">
+    <div class="banner-line"></div>
+    <h2>التاريخ مصدر المعرفة، والاكتشاف بداية المستقبل</h2>
+    <p>
+      نقدم محتوى ثقافياً وتعليمياً يسلط الضوء على إنجازات الإنسان
+      وتطور الحضارات عبر العصور.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">المتحف الحضاري</div>
+        <p class="footer-desc">
+          منصة ثقافية رقمية للتعريف بتاريخ الإنسان والعلوم والحضارات.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#exhibitions">المعارض</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 المتحف الحضاري</span>
+      <span>منصة ثقافية وتعليمية رقمية</span>
+    </div>
+  </div>
+</footer>
+
+<!-- نافذة المعارض -->
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
+    <img class="modal-cover" id="detailImage" src="" alt="">
+    <div class="modal-content">
+      <small>من المجموعة الدائمة</small>
+      <h2 id="detailTitle"></h2>
+      <div id="detailParagraphs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const exhibitions = {
+  aviation: {
+    title: "تاريخ الطيران",
+    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=85",
+    paragraphs: [
+      "بدأ حلم الطيران منذ قرون، عندما حاول الإنسان فهم حركة الطيور وطرق التحليق في الهواء. وتطورت هذه الأفكار مع تقدم العلوم والهندسة.",
+      "في عام 1903 حقق الأخوان أورفيل وويلبر رايت إنجازاً مهماً برحلة طيران ناجحة لطائرة تعمل بمحرك، وكان ذلك من أبرز المحطات في تاريخ الطيران الحديث.",
+      "شهدت الطائرات بعد ذلك تطورات كبيرة في التصميم والمحركات وأنظمة الملاحة، وأصبحت وسيلة أساسية لنقل الأشخاص والبضائع بين دول العالم.",
+      "يعرض هذا المعرض مراحل تطور الطيران وأثره في السفر والتجارة والاتصال بين المجتمعات."
+    ]
+  },
+
+  space: {
+    title: "الفضاء والاستكشاف",
+    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85",
+    paragraphs: [
+      "ساعدت المراصد والتلسكوبات والأبحاث الفلكية الإنسان على توسيع معرفته بالكون والأجرام السماوية.",
+      "شهد القرن العشرون انطلاق عصر استكشاف الفضاء، وأصبحت الرحلات الفضائية وسيلة لدراسة الأرض والقمر والكواكب.",
+      "تؤدي الأقمار الصناعية أدواراً مهمة في الاتصالات والملاحة ومراقبة الطقس ودراسة البيئة.",
+      "يتناول المعرض المجموعة الشمسية والرحلات الفضائية والتقنيات التي ساعدت الإنسان على استكشاف الفضاء."
+    ]
+  },
+
+  islamic: {
+    title: "الحضارة الإسلامية",
+    image: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85",
+    paragraphs: [
+      "شهدت الحضارة الإسلامية ازدهاراً علمياً وثقافياً واسعاً، وأسهم العلماء في تطوير المعارف ونقلها بين الحضارات.",
+      "ارتبط اسم الخوارزمي بتطور علم الجبر، وأسهم علماء آخرون في الرياضيات والهندسة والفلك.",
+      "وفي الطب، ترك ابن سينا والرازي مؤلفات بارزة في تاريخ المعرفة الطبية، كما تطورت المؤسسات الصحية والتعليمية.",
+      "امتد الإبداع إلى العمارة والبصريات والجغرافيا، وظهرت مراكز علمية وثقافية في مدن متعددة."
+    ]
+  },
+
+  technology: {
+    title: "التقنية والحواسيب",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+    paragraphs: [
+      "بدأت الحوسبة الحديثة بأجهزة ضخمة ومعقدة، ثم تطورت مع تقدم الإلكترونيات والمعالجات لتصبح الحواسيب أصغر وأكثر قدرة.",
+      "ساهم انتشار الحواسيب الشخصية وشبكات الاتصال في تغيير أساليب العمل والتعليم وتبادل المعلومات.",
+      "أصبح الإنترنت جزءاً أساسياً من الحياة اليومية، وتوسعت استخدامات التقنية في الطب والصناعة والبحث العلمي.",
+      "يستعرض المعرض تاريخ الحاسوب والإنترنت والهواتف الذكية ومفاهيم التقنية الحديثة."
+    ]
+  },
+
+  civilizations: {
+    title: "حضارات العالم",
+    image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85",
+    paragraphs: [
+      "نشأت الحضارات القديمة في مناطق متعددة من العالم، وارتبط تطورها بالزراعة والاستقرار وبناء المدن وظهور الكتابة.",
+      "في بلاد الرافدين ظهرت مدن وممالك قديمة، وأسهمت الكتابة المسمارية في توثيق شؤون الإدارة والتجارة والحياة اليومية.",
+      "وفي مصر القديمة تطورت العمارة والفنون والعلوم، وتركت الحضارة المصرية آثاراً ومعالم تاريخية بارزة.",
+      "كما أسهمت الحضارات اليونانية والرومانية وغيرها في الفلسفة والقانون والعمارة والفنون."
+    ]
+  }
+};
+
+const modal = document.getElementById("detailModal");
+const detailImage = document.getElementById("detailImage");
+const detailTitle = document.getElementById("detailTitle");
+const detailParagraphs = document.getElementById("detailParagraphs");
+
+function openExhibition(key) {
+  const item = exhibitions[key];
+  if (!item) return;
+
+  detailTitle.textContent = item.title;
+  detailImage.src = item.image;
+  detailImage.alt = item.title;
+  detailParagraphs.replaceChildren();
+
+  item.paragraphs.forEach(text => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    detailParagraphs.appendChild(paragraph);
+  });
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeExhibition() {
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-open]").forEach(button => {
+  button.addEventListener("click", () => {
+    openExhibition(button.dataset.open);
+  });
+});
+
+document.getElementById("closeModal").addEventListener("click", closeExhibition);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeExhibition();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeExhibition();
+});
+</script>
+
+</body>
+</html>
